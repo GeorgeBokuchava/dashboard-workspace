@@ -1,0 +1,44 @@
+.top-nav {
+    height: 70px;
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 30px;
+    border-bottom: 1px solid #e2e8f0;
+
+    .user-info {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+
+        .avatar mat-icon {
+            font-size: 36px;
+            width: 36px;
+            height: 36px;
+            color: #94a3b8;
+        }
+
+        .details {
+            display: flex;
+            flex-direction: column;
+
+            .name {
+                font-size: 0.95rem;
+                color: #1e293b;
+            }
+
+            .role-badge {
+                background: #e2e8f0;
+                color: #475569;
+                padding: 2px 8px;
+                border-radius: 4px;
+                font-size: 0.7rem;
+                font-weight: 700;
+                text-transform: uppercase;
+                width: fit-content;
+                margin-top: 2px;
+            }
+        }
+    }
+}

@@ -1,0 +1,15 @@
+<div class="admin-shell">
+
+    <lib-sidebar></lib-sidebar>
+
+    <main class="content-area">
+
+        <lib-header [userName]="userName()" [userRole]="userRole()" (onLogout)="onLogout.emit()">
+        </lib-header>
+
+        <section class="page-container">
+            <ng-content></ng-content>
+        </section>
+
+    </main>
+</div>

@@ -1,0 +1,26 @@
+<div class="card-inner" [class.is-selected]="selected()" (click)="cardClicked.emit(promo().id)">
+
+    <div class="promo-header">
+        <h4>{{ promo().title }}</h4>
+        <span class="badge" [ngClass]="promo().status">
+            {{ promo().status | titlecase }}
+        </span>
+    </div>
+
+    <p class="desc">{{ promo().description }}</p>
+
+    <div class="promo-meta">
+        <span class="meta-item">
+            <mat-icon>date_range</mat-icon>
+            {{ promo().startDate }} — {{ promo().endDate }}
+        </span>
+        <span class="meta-item">
+            <mat-icon>group</mat-icon>
+            {{ promo().targetSegment }}
+        </span>
+        <span class="meta-item priority">
+            <mat-icon>local_fire_department</mat-icon>
+            {{ promo().priority | titlecase }}
+        </span>
+    </div>
+</div>

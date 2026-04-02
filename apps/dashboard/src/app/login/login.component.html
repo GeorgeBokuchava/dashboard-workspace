@@ -1,0 +1,29 @@
+<div class="login-container">
+  <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="login-form">
+    <h2>Dashboard Login</h2>
+
+    <div class="form-group">
+      <label for="email">Email</label>
+      <input id="email" type="email" formControlName="email" placeholder="admin@test.com" />
+      @if (loginForm.controls.email.touched && loginForm.controls.email.invalid) {
+      <span class="error-msg">Valid email is required.</span>
+      }
+    </div>
+
+    <div class="form-group">
+      <label for="password">Password</label>
+      <input id="password" type="password" formControlName="password" placeholder="Enter password" />
+      @if (loginForm.controls.password.touched && loginForm.controls.password.invalid) {
+      <span class="error-msg">Password must be at least 6 characters.</span>
+      }
+    </div>
+
+    @if (authStore.error()) {
+    <div class="alert alert-error">{{ authStore.error() }}</div>
+    }
+
+    <button type="submit" [disabled]="loginForm.invalid || authStore.isLoading()">
+      {{ authStore.isLoading() ? 'Logging in...' : 'Login' }}
+    </button>
+  </form>
+</div>

@@ -1,0 +1,14 @@
+<header class="top-nav">
+    <div class="user-info">
+        <div class="avatar">
+            <mat-icon>account_circle</mat-icon>
+        </div>
+        <div class="details">
+            <span class="name">Welcome, <strong>{{ userName() }}</strong></span>
+            <span class="role-badge">{{ userRole() }}</span>
+        </div>
+    </div>
+
+    <betson-lib-button variant="danger" icon="logout" label="Logout" (clicked)="onLogout.emit()">
+    </betson-lib-button>
+</header>

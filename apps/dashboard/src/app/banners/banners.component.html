@@ -1,0 +1,91 @@
+<div class="banners-page">
+  <header class="page-header">
+    <div class="header-content">
+      <div class="title-row">
+        <mat-icon class="header-icon">layers</mat-icon>
+        <h2>Content Banners</h2>
+      </div>
+      <p class="subtitle">
+        Adjust display hierarchy.
+        <span class="count-badge">{{ store.activeBannersCount() }} Active</span>
+      </p>
+    </div>
+
+    <div class="header-actions">
+      <betson-lib-button variant="outline" icon="add" label="Add Banner" (clicked)="openModal()"></betson-lib-button>
+
+      <betson-lib-button variant="primary" [icon]="store.isPublishing() ? 'sync' : 'publish'"
+        [label]="store.isPublishing() ? 'Publishing...' : 'Publish Order'" [disabled]="store.isPublishing()"
+        (clicked)="onPublish()"></betson-lib-button>
+    </div>
+  </header>
+
+  @if (store.publishSuccessMessage()) {
+  <div class="toast-alert success">
+    <mat-icon>check_circle</mat-icon> {{ store.publishSuccessMessage() }}
+  </div>
+  }
+  @if (store.error()) {
+  <div class="toast-alert error">
+    <mat-icon>error_outline</mat-icon> {{ store.error() }}
+  </div>
+  }
+
+  <div class="banner-list" cdkDropList (cdkDropListDropped)="drop($event)">
+    @if (store.isLoading()) {
+    <div class="skeleton-loader">Fetching banners...</div>
+    }
+
+    @for (banner of store.sortedBanners(); track banner.id) {
+    <betson-lib-banner-card cdkDrag [banner]="banner" (onToggle)="store.toggleBannerStatus($event)"
+      (onDelete)="store.removeBanner($event)">
+      <div class="drag-placeholder" *cdkDragPlaceholder></div>
+    </betson-lib-banner-card>
+    } @empty {
+    @if (!store.isLoading()) {
+    <div class="empty-state">
+      <mat-icon>image_not_supported</mat-icon>
+      <p>No content banners available.</p>
+    </div>
+    }
+    }
+  </div>
+
+  <dialog #addModal class="styled-modal">
+    <div class="modal-inner">
+      <div class="modal-header">
+        <h3>Create New Banner</h3>
+        <button class="close-btn" (click)="closeModal()">&times;</button>
+      </div>
+
+      <form [formGroup]="bannerForm" (ngSubmit)="onAddBanner()">
+        <div class="form-field">
+          <label>Banner Title</label>
+          <input formControlName="title" placeholder="e.g. Summer Mega Sale" />
+        </div>
+
+        <div class="form-field">
+          <label>Image URL (HTTPS)</label>
+          <input formControlName="imageUrl" placeholder="https://cdn.example.com/promo.jpg" />
+        </div>
+
+        <div class="form-field">
+          <label>Target URL</label>
+          <input formControlName="targetUrl" placeholder="/offers/special" />
+        </div>
+
+        <div class="form-field checkbox">
+          <input type="checkbox" formControlName="isActive" id="isActive" />
+          <label for="isActive">Set as active immediately</label>
+        </div>
+
+        <div class="modal-footer">
+          <betson-lib-button variant="ghost" label="Cancel" (clicked)="closeModal()"></betson-lib-button>
+
+          <betson-lib-button variant="primary" label="Save Banner" [disabled]="bannerForm.invalid"
+            (clicked)="onAddBanner()"></betson-lib-button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+</div>

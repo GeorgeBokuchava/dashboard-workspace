@@ -1,0 +1,27 @@
+<div class="banner-card-inner">
+    <div class="drag-icon">
+        <mat-icon>drag_indicator</mat-icon>
+    </div>
+
+    <div class="preview-box">
+        <img [src]="banner().imageUrl" (error)="onImgError($event)" [alt]="banner().title" />
+    </div>
+
+    <div class="info-box">
+        <h4>{{ banner().title }}</h4>
+        <span class="url-link"><mat-icon>link</mat-icon> {{ banner().targetUrl }}</span>
+    </div>
+
+    <div class="action-box">
+        <label class="custom-toggle">
+            <input type="checkbox" [checked]="banner().isActive" (change)="onToggle.emit(banner().id)">
+            <span class="slider"></span>
+        </label>
+
+        <button class="btn-delete" (click)="onDelete.emit(banner().id)" title="Remove Banner">
+            <mat-icon>delete_outline</mat-icon>
+        </button>
+    </div>
+</div>
+
+<ng-content></ng-content>

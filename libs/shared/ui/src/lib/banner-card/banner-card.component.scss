@@ -1,0 +1,136 @@
+$brand: #005cbb;
+$green: #1e8e3e;
+$red: #ef4444;
+$slate: #64748b;
+$border: #e2e8f0;
+
+:host {
+    display: block;
+    margin-bottom: 12px;
+    cursor: grab;
+
+    &:active {
+        cursor: grabbing;
+    }
+}
+
+.banner-card-inner {
+    display: grid;
+    grid-template-columns: 30px 140px 1fr auto;
+    align-items: center;
+    gap: 20px;
+    background: white;
+    padding: 14px 24px 14px 14px;
+    border-radius: 12px;
+    border: 1px solid $border;
+    transition: transform 0.2s, box-shadow 0.2s;
+
+    &:hover {
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
+
+    .drag-icon {
+        color: #cbd5e1;
+        display: flex;
+        justify-content: center;
+    }
+
+    .preview-box img {
+        width: 130px;
+        height: 48px;
+        object-fit: cover;
+        border-radius: 6px;
+        background: #f1f5f9;
+        display: block;
+    }
+
+    .info-box {
+        h4 {
+            margin: 0 0 4px 0;
+            font-size: 1.05rem;
+            color: #1e293b;
+        }
+
+        .url-link {
+            color: $brand;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            text-decoration: none;
+
+            mat-icon {
+                font-size: 14px;
+                width: 14px;
+                height: 14px;
+            }
+        }
+    }
+
+    .action-box {
+        display: flex;
+        align-items: center;
+        gap: 24px;
+
+        .btn-delete {
+            background: none;
+            border: none;
+            color: #94a3b8;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+
+            &:hover {
+                background: #fee2e2;
+                color: $red;
+            }
+        }
+    }
+}
+
+.custom-toggle {
+    position: relative;
+    width: 42px;
+    height: 22px;
+    display: inline-block;
+    cursor: pointer;
+
+    input {
+        opacity: 0;
+        width: 0;
+        height: 0;
+    }
+
+    .slider {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: #cbd5e1;
+        border-radius: 20px;
+        transition: .3s;
+
+        &:before {
+            position: absolute;
+            content: "";
+            height: 16px;
+            width: 16px;
+            left: 3px;
+            bottom: 3px;
+            background: white;
+            border-radius: 50%;
+            transition: .3s;
+        }
+    }
+
+    input:checked+.slider {
+        background: $green;
+    }
+
+    input:checked+.slider:before {
+        transform: translateX(20px);
+    }
+}

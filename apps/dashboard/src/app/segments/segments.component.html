@@ -1,0 +1,89 @@
+<div class="segments-page">
+  <header class="page-header">
+    <div class="title-row">
+      <mat-icon class="header-icon">people_alt</mat-icon>
+      <h2>User Segments</h2>
+      <span class="admin-badge"><mat-icon>security</mat-icon> Admin Only</span>
+    </div>
+    <p class="subtitle">View platform segment distributions and sample users.</p>
+  </header>
+
+  <div class="layout-grid">
+    <div class="segments-list">
+      @for (segment of segmentsData(); track segment.id) {
+      <div class="segment-card" [class.active]="selectedSegment()?.id === segment.id"
+        (click)="onSelectSegment(segment)">
+
+        <div class="card-header">
+          <h3>{{ segment.name }}</h3>
+          <span class="badge"><mat-icon>group</mat-icon> {{ segment.userCount | number }}</span>
+        </div>
+
+        <p class="desc">{{ segment.description }}</p>
+
+        <div class="criteria">
+          <mat-icon>code</mat-icon>
+          <code>{{ segment.criteria }}</code>
+        </div>
+      </div>
+      } @empty {
+      <div class="placeholder">
+        <mat-icon>info</mat-icon>
+        <p>No segments found.</p>
+      </div>
+      }
+    </div>
+
+    <div class="users-panel">
+      @if (selectedSegment(); as activeSegment) {
+      <div class="panel-header">
+        <h3>Users in "{{ activeSegment.name }}"</h3>
+        <span class="sample-text">Sample Data</span>
+      </div>
+
+      @if (isLoadingUsers()) {
+      <div class="loading-state">
+        <mat-icon class="spin">sync</mat-icon>
+        <p>Fetching user data...</p>
+      </div>
+      } @else {
+      <div class="users-table-container">
+        @if (segmentUsers().length > 0) {
+        <table class="users-table">
+          <thead>
+            <tr>
+              <th>User</th>
+              <th>Email Address</th>
+              <th>Last Active</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (user of segmentUsers(); track user.id) {
+            <tr>
+              <td class="user-cell">
+                <div class="avatar">{{ user.name.charAt(0) }}</div>
+                <span class="name">{{ user.name }}</span>
+              </td>
+              <td class="email-cell">{{ user.email }}</td>
+              <td class="date-cell">{{ user.lastActive }}</td>
+            </tr>
+            }
+          </tbody>
+        </table>
+        } @else {
+        <div class="empty-state">
+          <mat-icon>person_off</mat-icon>
+          <p>No mock users available for this segment.</p>
+        </div>
+        }
+      </div>
+      }
+      } @else {
+      <div class="placeholder select-prompt">
+        <mat-icon>touch_app</mat-icon>
+        <p>Select a segment from the left to view user samples.</p>
+      </div>
+      }
+    </div>
+  </div>
+</div>

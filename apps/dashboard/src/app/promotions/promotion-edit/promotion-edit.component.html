@@ -1,0 +1,64 @@
+<div class="edit-panel">
+  <div class="panel-header">
+    <h3><mat-icon>edit_note</mat-icon> Edit Promotion</h3>
+  </div>
+
+  <form [formGroup]="editForm">
+    <div class="form-group">
+      <label>Campaign Title</label>
+      <input formControlName="title" type="text" placeholder="Enter title..." />
+
+      @if (editForm.controls.title.errors?.['required'] && editForm.controls.title.touched) {
+      <span class="error-msg"><mat-icon>error</mat-icon> Title is required</span>
+      }
+      @if (editForm.controls.title.errors?.['maxlength']) {
+      <span class="error-msg"><mat-icon>error</mat-icon> Max 100 characters allowed</span>
+      }
+    </div>
+
+    <div class="form-group">
+      <label>Description</label>
+      <textarea formControlName="description" rows="3" placeholder="Campaign details..."></textarea>
+    </div>
+
+    <div class="form-group">
+      <label>Status</label>
+      <div class="select-wrapper">
+        <select formControlName="status">
+          <option value="draft">Draft</option>
+          <option value="active">Active</option>
+          <option value="scheduled">Scheduled</option>
+          <option value="expired">Expired</option>
+        </select>
+        <mat-icon class="dropdown-icon">expand_more</mat-icon>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label>Start Date</label>
+        <input formControlName="startDate" type="date" />
+      </div>
+      <div class="form-group">
+        <label>End Date</label>
+        <input formControlName="endDate" type="date" />
+      </div>
+    </div>
+
+    @if (editForm.errors?.['dateRangeInvalid']) {
+    <div class="block-error">
+      <mat-icon>warning</mat-icon>
+      <span>Start Date must be before End Date.</span>
+    </div>
+    }
+
+    <div class="actions">
+      <betson-lib-button variant="outline" label="Cancel" (clicked)="cancel.emit()">
+      </betson-lib-button>
+
+      <betson-lib-button variant="primary" label="Save Changes" icon="save" [disabled]="editForm.invalid"
+        (clicked)="onSave()">
+      </betson-lib-button>
+    </div>
+  </form>
+</div>

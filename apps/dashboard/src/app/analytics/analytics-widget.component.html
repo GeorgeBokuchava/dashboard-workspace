@@ -1,0 +1,73 @@
+<div class="analytics-dashboard">
+  <header class="dashboard-header">
+    <mat-icon class="header-icon">analytics</mat-icon>
+    <h3>Live Platform Analytics</h3>
+    <span class="live-badge">Live</span>
+  </header>
+
+  <div class="metrics-grid">
+    <div class="metric-card" [class.flash-up]="trends().activeUsers === 'up'"
+      [class.flash-down]="trends().activeUsers === 'down'">
+      <div class="card-icon-area bg-users">
+        <mat-icon>group</mat-icon>
+      </div>
+      <div class="card-data">
+        <span class="label">Active Users</span>
+        <span class="value">{{ metrics().activeUsers | number }}</span>
+      </div>
+      @if (trends().activeUsers !== 'none') {
+      <div class="trend-indicator" [class]="trends().activeUsers">
+        <mat-icon>{{ trends().activeUsers === 'up' ? 'trending_up' : 'trending_down' }}</mat-icon>
+      </div>
+      }
+    </div>
+
+    <div class="metric-card" [class.flash-up]="trends().revenueToday === 'up'"
+      [class.flash-down]="trends().revenueToday === 'down'">
+      <div class="card-icon-area bg-revenue">
+        <mat-icon>monetization_on</mat-icon>
+      </div>
+      <div class="card-data">
+        <span class="label">Revenue Today</span>
+        <span class="value">{{ metrics().revenueToday | currency:'USD' }}</span>
+      </div>
+      @if (trends().revenueToday !== 'none') {
+      <div class="trend-indicator" [class]="trends().revenueToday">
+        <mat-icon>{{ trends().revenueToday === 'up' ? 'trending_up' : 'trending_down' }}</mat-icon>
+      </div>
+      }
+    </div>
+
+    <div class="metric-card" [class.flash-up]="trends().newRegistrations === 'up'"
+      [class.flash-down]="trends().newRegistrations === 'down'">
+      <div class="card-icon-area bg-regs">
+        <mat-icon>person_add</mat-icon>
+      </div>
+      <div class="card-data">
+        <span class="label">New Registrations</span>
+        <span class="value">{{ metrics().newRegistrations | number }}</span>
+      </div>
+      @if (trends().newRegistrations !== 'none') {
+      <div class="trend-indicator" [class]="trends().newRegistrations">
+        <mat-icon>{{ trends().newRegistrations === 'up' ? 'trending_up' : 'trending_down' }}</mat-icon>
+      </div>
+      }
+    </div>
+
+    <div class="metric-card" [class.flash-up]="trends().activePromotions === 'up'"
+      [class.flash-down]="trends().activePromotions === 'down'">
+      <div class="card-icon-area bg-promo">
+        <mat-icon>campaign</mat-icon>
+      </div>
+      <div class="card-data">
+        <span class="label">Active Promotions</span>
+        <span class="value">{{ metrics().activePromotions | number }}</span>
+      </div>
+      @if (trends().activePromotions !== 'none') {
+      <div class="trend-indicator" [class]="trends().activePromotions">
+        <mat-icon>{{ trends().activePromotions === 'up' ? 'trending_up' : 'trending_down' }}</mat-icon>
+      </div>
+      }
+    </div>
+  </div>
+</div>
